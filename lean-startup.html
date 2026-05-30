@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极简创业六步法</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --primary-bg: #eff6ff;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 3.5rem;
+}
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.app-header p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ---- Stepper ---- */
+.stepper-wrapper {
+  max-width: 680px;
+  margin: -1.5rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+.stepper {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0;
+}
+.step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.step-dot:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 18px);
+  width: calc(100% - 36px);
+  height: 3px;
+  background: var(--gray-200);
+  border-radius: 2px;
+  transition: background var(--transition);
+}
+.step-dot.completed:not(:last-child)::after {
+  background: var(--success);
+}
+.step-dot .dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--gray-200);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  transition: all var(--transition);
+  position: relative;
+  z-index: 1;
+}
+.step-dot.active .dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--primary-bg);
+}
+.step-dot.completed .dot {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+.step-dot .label {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--gray-400);
+  text-align: center;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.step-dot.active .label {
+  color: var(--primary);
+  font-weight: 600;
+}
+.step-dot.completed .label {
+  color: var(--success);
+}
+.step-dot.locked .dot {
+  opacity: 0.45;
+}
+.step-dot.locked .label {
+  opacity: 0.45;
+}
+
+/* ---- Main Card ---- */
+.main-container {
+  max-width: 680px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1rem;
+}
+.step-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: fadeSlideIn 0.4s ease;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.step-card-header {
+  padding: 1.5rem 1.5rem 0;
+}
+.step-num-badge {
+  display: inline-block;
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.step-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+.step-explanation {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* Quote */
+.quote-box {
+  margin: 1.25rem 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--gray-700);
+  font-style: italic;
+  line-height: 1.6;
+}
+.quote-box cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--gray-500);
+}
+
+/* Input area */
+.input-area {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.input-group {
+  margin-bottom: 1rem;
+}
+.input-group:last-child {
+  margin-bottom: 0;
+}
+.input-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 0.4rem;
+}
+.input-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--gray-400);
+  margin-bottom: 0.4rem;
+}
+textarea, input[type="text"], input[type="number"] {
+  width: 100%;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--gray-800);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background: var(--gray-50);
+  resize: vertical;
+}
+textarea:focus, input[type="text"]:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  background: #fff;
+}
+textarea {
+  min-height: 100px;
+}
+
+/* dynamic list */
+.dynamic-list .list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.dynamic-list .list-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.dynamic-list .list-item input {
+  flex: 1;
+}
+.dynamic-list .list-item .remove-btn {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: color var(--transition);
+}
+.dynamic-list .list-item .remove-btn:hover {
+  color: var(--danger);
+}
+.add-btn {
+  margin-top: 0.5rem;
+  background: none;
+  border: 1.5px dashed var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  color: var(--gray-500);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all var(--transition);
+  width: 100%;
+}
+.add-btn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+  background: var(--primary-bg);
+}
+
+/* Price row */
+.price-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.price-row input {
+  max-width: 160px;
+}
+.price-row span {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+
+/* Lock overlay */
+.lock-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+.lock-overlay.show {
+  display: flex;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.lock-modal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.lock-modal .lock-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.lock-modal h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--gray-900);
+}
+.lock-modal p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+.lock-modal button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 2rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+.lock-modal button:hover {
+  background: var(--primary-dark);
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--gray-100);
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+}
+.btn-prev {
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+.btn-prev:hover {
+  background: var(--gray-200);
+}
+.btn-next {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-next:hover {
+  background: var(--primary-dark);
+}
+.btn-next.success {
+  background: var(--success);
+}
+.btn-next.success:hover {
+  background: #059669;
+}
+
+/* ---- Summary (Step 6 output) ---- */
+.summary-section {
+  padding: 1.25rem 1.5rem 0.5rem;
+}
+.summary-block {
+  margin-bottom: 1.25rem;
+}
+.summary-block h4 {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.summary-block p, .summary-block ul {
+  font-size: 0.9rem;
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+.summary-block ul {
+  padding-left: 1.25rem;
+}
+.summary-block ul li {
+  margin-bottom: 0.2rem;
+}
+.summary-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+.summary-actions button {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1.5px solid var(--gray-200);
+  background: #fff;
+  color: var(--gray-700);
+}
+.summary-actions button:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+  background: var(--primary-bg);
+}
+.summary-actions button.primary-action {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.summary-actions button.primary-action:hover {
+  background: var(--primary-dark);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--gray-800);
+  color: #fff;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 200;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-header { padding: 1.5rem 1rem 2.5rem; }
+  .app-header h1 { font-size: 1.4rem; }
+  .stepper { padding: 1rem 0.5rem; }
+  .step-dot .dot { width: 28px; height: 28px; font-size: 0.7rem; }
+  .step-dot .label { font-size: 0.6rem; }
+  .step-dot:not(:last-child)::after { top: 13px; left: calc(50% + 15px); width: calc(100% - 30px); }
+  .step-card-header, .input-area, .quote-box, .summary-section, .summary-actions, .nav-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .step-title { font-size: 1.15rem; }
+  .price-row { flex-direction: column; align-items: flex-start; }
+  .price-row input { max-width: 100%; }
+  .summary-actions button { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="app-header">
+  <h1>极简创业六步法</h1>
+  <p>基于 Sahil Lavingia《The Minimalist Entrepreneur》</p>
+</header>
+
+<!-- Stepper -->
+<div class="stepper-wrapper">
+  <div class="stepper" id="stepper">
+    <div class="step-dot active" data-step="0" onclick="tryNav(0)">
+      <div class="dot">1</div>
+      <span class="label">找人</span>
+    </div>
+    <div class="step-dot" data-step="1" onclick="tryNav(1)">
+      <div class="dot">2</div>
+      <span class="label">找痛点</span>
+    </div>
+    <div class="step-dot" data-step="2" onclick="tryNav(2)">
+      <div class="dot">3</div>
+      <span class="label">收钱</span>
+    </div>
+    <div class="step-dot" data-step="3" onclick="tryNav(3)">
+      <div class="dot">4</div>
+      <span class="label">写流程</span>
+    </div>
+    <div class="step-dot" data-step="4" onclick="tryNav(4)">
+      <div class="dot">5</div>
+      <span class="label">做产品</span>
+    </div>
+    <div class="step-dot" data-step="5" onclick="tryNav(5)">
+      <div class="dot">6</div>
+      <span class="label">卖更多</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="main-container">
+  <div class="step-card" id="stepCard"></div>
+</div>
+
+<!-- Lock modal -->
+<div class="lock-overlay" id="lockOverlay">
+  <div class="lock-modal">
+    <div class="lock-icon">&#128274;</div>
+    <h3 id="lockTitle">请先完成前面的步骤</h3>
+    <p id="lockMsg"></p>
+    <button onclick="closeLock()">我知道了</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ======== DATA ========
+const STEPS = [
+  {
+    badge: '第一步',
+    title: '找人 — 找到你的社群',
+    explanation: '创业不是从产品开始，而是从人开始。你身边已经有人需要你的帮助——朋友、同事、同学、社群成员。先找到他们，和他们聊聊。',
+    quote: '"The best businesses are built by people who are part of communities, not people who are trying to sell to them."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'community', label: '你的社群是什么？', hint: '描述你所在的社群、圈子或群体（如：大学生创业圈、设计师社群、宝妈群等）', type: 'textarea' },
+      { id: 'people_known', label: '你已经认识哪些人？', hint: '列出你认识的、可能对你创业想法感兴趣的人', type: 'list', placeholder: '输入一个人名或称呼，按回车添加' },
+      { id: 'talk_plan', label: '你打算怎么和他们聊？', hint: '你的沟通计划是什么？线上还是线下？', type: 'textarea' }
+    ]
+  },
+  {
+    badge: '第二步',
+    title: '找痛点 — 发现真实问题',
+    explanation: '不要急着想解决方案。先倾听，找到社群中人们反复提到的问题和痛点。好的创业从一个真实的问题开始。',
+    quote: '"Don\'t start with a solution. Start with a problem that people actually have."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'pain_points', label: '你听到的痛点（至少3个）', hint: '写下你从社群成员那里听到的真实问题', type: 'list', minItems: 3, placeholder: '输入一个痛点，按回车添加' },
+      { id: 'most_urgent', label: '最紧迫的痛点是哪个？', hint: '选出你认为最值得解决的那一个', type: 'textarea' },
+      { id: 'existing_solutions', label: '现有的解决方案是什么？', hint: '人们现在是怎么解决这个问题的？有什么不满意的地方？', type: 'textarea' }
+    ]
+  },
+  {
+    badge: '第三步',
+    title: '收钱 — 先卖后产',
+    explanation: '在你做任何产品之前，先试着用你的时间和技能直接收钱。这能验证需求是否真实。如果你连免费用户都找不到，就别急着做产品。',
+    quote: '"If you can\'t sell it before you build it, you probably shouldn\'t build it."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'offer', label: '你的简单服务是什么？', hint: '描述你能立刻为社群成员提供的服务', type: 'textarea' },
+      { id: 'price', label: '你打算收多少钱？', hint: '从你的时间价值开始定价', type: 'price' },
+      { id: 'first_customer', label: '谁可能是你的第一个客户？', hint: '写下你打算第一个联系的人', type: 'text' }
+    ]
+  },
+  {
+    badge: '第四步',
+    title: '写流程 — 让事情可重复',
+    explanation: '当你开始接到订单后，把你的工作流程写下来。记录每一步，这样以后可以交给别人做，也可以变成产品化的基础。',
+    quote: '"Documentation is the bridge between service and product."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'steps_process', label: '你的服务步骤（一步步写）', hint: '详细记录每次服务的完整流程', type: 'list', placeholder: '输入一个步骤，按回车添加' },
+      { id: 'time_cost', label: '每次服务大概花多少时间？', hint: '估算你的服务时间成本', type: 'text' },
+      { id: 'bottleneck', label: '最大的瓶颈是什么？', hint: '哪一步最耗时、最重复、最容易出错？', type: 'textarea' }
+    ]
+  },
+  {
+    badge: '第五步',
+    title: '做产品 — 做最小可用版本',
+    explanation: '现在你有了客户、验证了痛点、有了收入、写了流程——可以考虑把重复的部分做成产品了。记住：只做最小版本，先上线再迭代。',
+    quote: '"Build as little as possible. Your first version should embarrass you."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'mvp_description', label: '你的最小产品是什么？', hint: '描述你的最简可行产品（MVP）', type: 'textarea' },
+      { id: 'tech_choice', label: '你打算用什么技术？', hint: '尽量简单——用你最熟悉的工具', type: 'text' },
+      { id: 'launch_plan', label: '上线计划', hint: '你打算什么时候、在哪里发布？', type: 'textarea' }
+    ]
+  },
+  {
+    badge: '第六步',
+    title: '卖更多 — 找到增长渠道',
+    explanation: '产品有了，客户有了，现在要想办法让更多人知道。最好的增长来自你的社群口碑——让满意的客户帮你传播。',
+    quote: '"Marketing is sharing what you\'ve built with people who need it."',
+    quoteAuthor: '— Sahil Lavingia',
+    fields: [
+      { id: 'growth_channel', label: '你的增长渠道是什么？', hint: '口碑、社交媒体、内容营销、合作推广……', type: 'textarea' },
+      { id: 'referral_plan', label: '转介绍计划', hint: '你打算怎么让老客户帮你介绍新客户？', type: 'textarea' },
+      { id: 'goal_3months', label: '3个月目标', hint: '具体、可衡量的目标（如：10个付费用户、月收入500元）', type: 'textarea' }
+    ]
+  }
+];
+
+// ======== STATE ========
+let currentStep = 0;
+let completedSteps = new Set();
+let data = {};
+
+// Load from localStorage
+try {
+  const saved = localStorage.getItem('minimalist-entrepreneur');
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    data = parsed.data || {};
+    completedSteps = new Set(parsed.completedSteps || []);
+    currentStep = parsed.currentStep || 0;
+  }
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('minimalist-entrepreneur', JSON.stringify({
+      data,
+      completedSteps: [...completedSteps],
+      currentStep
+    }));
+  } catch (e) {}
+}
+
+// ======== RENDERING ========
+function render() {
+  updateStepper();
+  renderStep(currentStep);
+}
+
+function updateStepper() {
+  document.querySelectorAll('.step-dot').forEach((dot, i) => {
+    dot.classList.remove('active', 'completed', 'locked');
+    if (i === currentStep) dot.classList.add('active');
+    else if (completedSteps.has(i)) dot.classList.add('completed');
+    if (i > currentStep + 1 && !completedSteps.has(i - 1)) dot.classList.add('locked');
+    // Update dot content
+    const dotEl = dot.querySelector('.dot');
+    dotEl.textContent = completedSteps.has(i) ? '✓' : (i + 1);
+  });
+}
+
+function renderStep(idx) {
+  const step = STEPS[idx];
+  const card = document.getElementById('stepCard');
+  let html = `
+    <div class="step-card-header">
+      <span class="step-num-badge">${step.badge} / 共六步</span>
+      <h2 class="step-title">${step.title}</h2>
+      <p class="step-explanation">${step.explanation}</p>
+    </div>
+    <div class="quote-box">
+      ${step.quote}
+      <cite>${step.quoteAuthor}</cite>
+    </div>
+  `;
+
+  // If this is step 6, check if all prior steps are done
+  if (idx === 5 && completedSteps.size >= 5) {
+    html += renderSummary();
+  } else {
+    html += '<div class="input-area">';
+    step.fields.forEach(f => {
+      html += renderField(f, idx);
+    });
+    html += '</div>';
+  }
+
+  html += `
+    <div class="nav-bar">
+      <button class="nav-btn btn-prev" onclick="goPrev()" ${idx === 0 ? 'style="visibility:hidden"' : ''}>&larr; 上一步</button>
+      <button class="nav-btn btn-next ${idx === 5 ? 'success' : ''}" onclick="goNext()">${idx === 5 ? '完成 & 生成总结' : '下一步 &rarr;'}</button>
+    </div>
+  `;
+
+  card.innerHTML = html;
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = 'fadeSlideIn 0.4s ease';
+
+  // Restore values
+  restoreValues(idx);
+}
+
+function renderField(f, stepIdx) {
+  const val = data[`${stepIdx}_${f.id}`] || '';
+  if (f.type === 'textarea') {
+    return `<div class="input-group">
+      <label class="input-label">${f.label}</label>
+      ${f.hint ? `<span class="input-hint">${f.hint}</span>` : ''}
+      <textarea data-field="${f.id}" data-step="${stepIdx}" placeholder="${f.hint || ''}">${val}</textarea>
+    </div>`;
+  }
+  if (f.type === 'text') {
+    return `<div class="input-group">
+      <label class="input-label">${f.label}</label>
+      ${f.hint ? `<span class="input-hint">${f.hint}</span>` : ''}
+      <input type="text" data-field="${f.id}" data-step="${stepIdx}" value="${escHtml(val)}" placeholder="${f.hint || ''}">
+    </div>`;
+  }
+  if (f.type === 'price') {
+    const priceVal = data[`${stepIdx}_price_amount`] || '';
+    const unitVal = data[`${stepIdx}_price_unit`] || '元/次';
+    return `<div class="input-group">
+      <label class="input-label">${f.label}</label>
+      ${f.hint ? `<span class="input-hint">${f.hint}</span>` : ''}
+      <div class="price-row">
+        <input type="number" data-field="price_amount" data-step="${stepIdx}" value="${escHtml(priceVal)}" placeholder="金额" min="0">
+        <select data-field="price_unit" data-step="${stepIdx}" style="border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);padding:0.6rem 0.85rem;font-size:0.92rem;background:var(--gray-50);font-family:inherit;">
+          <option ${unitVal === '元/次' ? 'selected' : ''}>元/次</option>
+          <option ${unitVal === '元/小时' ? 'selected' : ''}>元/小时</option>
+          <option ${unitVal === '元/月' ? 'selected' : ''}>元/月</option>
+          <option ${unitVal === '元/项目' ? 'selected' : ''}>元/项目</option>
+        </select>
+      </div>
+    </div>`;
+  }
+  if (f.type === 'list') {
+    const items = Array.isArray(val) ? val : (val ? [val] : []);
+    return `<div class="input-group dynamic-list" data-field="${f.id}" data-step="${stepIdx}">
+      <label class="input-label">${f.label}</label>
+      ${f.hint ? `<span class="input-hint">${f.hint}</span>` : ''}
+      <div class="list-items">
+        ${items.map((item, i) => `<div class="list-item">
+          <input type="text" value="${escHtml(item)}" placeholder="${f.placeholder || ''}" oninput="onListInput(this)">
+          <button class="remove-btn" onclick="removeListItem(this)" title="删除">&times;</button>
+        </div>`).join('')}
+      </div>
+      <button class="add-btn" onclick="addListItem(this, '${f.placeholder || ''}')">+ 添加</button>
+    </div>`;
+  }
+  return '';
+}
+
+function restoreValues(stepIdx) {
+  // Listeners are on inputs already; restore via data attributes
+}
+
+// ======== INTERACTIONS ========
+function collectStepData(stepIdx) {
+  const card = document.getElementById('stepCard');
+  card.querySelectorAll('textarea[data-step], input[data-step]').forEach(el => {
+    const s = parseInt(el.dataset.step);
+    if (s !== stepIdx) return;
+    const field = el.dataset.field;
+    if (field === 'price_amount' || field === 'price_unit') {
+      data[`${stepIdx}_${field}`] = el.value;
+    } else {
+      data[`${stepIdx}_${field}`] = el.value;
+    }
+  });
+  // Collect list items
+  card.querySelectorAll('.dynamic-list[data-step]').forEach(container => {
+    const s = parseInt(container.dataset.step);
+    if (s !== stepIdx) return;
+    const field = container.dataset.field;
+    const items = [];
+    container.querySelectorAll('.list-item input').forEach(inp => {
+      if (inp.value.trim()) items.push(inp.value.trim());
+    });
+    data[`${stepIdx}_${field}`] = items;
+  });
+}
+
+function isStepComplete(stepIdx) {
+  const step = STEPS[stepIdx];
+  return step.fields.every(f => {
+    const val = data[`${stepIdx}_${f.id}`];
+    if (f.type === 'list') {
+      if (Array.isArray(val)) {
+        if (f.minItems) return val.length >= f.minItems;
+        return val.length > 0;
+      }
+      return false;
+    }
+    if (f.type === 'price') {
+      return data[`${stepIdx}_price_amount`] && data[`${stepIdx}_price_amount`].trim() !== '';
+    }
+    return val && val.trim() !== '';
+  });
+}
+
+function goNext() {
+  collectStepData(currentStep);
+  if (!isStepComplete(currentStep)) {
+    showToast('请填写所有字段后再继续');
+    return;
+  }
+  completedSteps.add(currentStep);
+  saveState();
+  if (currentStep < 5) {
+    currentStep++;
+    saveState();
+    render();
+    scrollToTop();
+  } else {
+    // Step 6 done
+    completedSteps.add(5);
+    saveState();
+    render();
+    scrollToTop();
+  }
+}
+
+function goPrev() {
+  if (currentStep > 0) {
+    collectStepData(currentStep);
+    currentStep--;
+    saveState();
+    render();
+    scrollToTop();
+  }
+}
+
+function tryNav(targetStep) {
+  collectStepData(currentStep);
+  if (targetStep <= currentStep) {
+    currentStep = targetStep;
+    saveState();
+    render();
+    scrollToTop();
+    return;
+  }
+  // Allow if all prior steps are completed
+  let canGo = true;
+  for (let i = 0; i < targetStep; i++) {
+    if (!completedSteps.has(i)) {
+      canGo = false;
+      break;
+    }
+  }
+  if (canGo) {
+    currentStep = targetStep;
+    saveState();
+    render();
+    scrollToTop();
+  } else {
+    // Special message for skipping to step 5
+    const msgEl = document.getElementById('lockMsg');
+    if (targetStep >= 4) {
+      document.getElementById('lockTitle').textContent = '先卖后产，不能跳步！';
+      msgEl.textContent = '极简创业的核心原则是"先验证再做产品"。请先完成前面的步骤——找人、找痛点、收钱、写流程。只有验证了需求，才能开始做产品。';
+    } else {
+      document.getElementById('lockTitle').textContent = '请先完成前面的步骤';
+      msgEl.textContent = `你需要先完成第 ${targetStep} 步之前的所有步骤，才能进入这一步。请按顺序完成，每一步都很重要。`;
+    }
+    document.getElementById('lockOverlay').classList.add('show');
+  }
+}
+
+function closeLock() {
+  document.getElementById('lockOverlay').classList.remove('show');
+}
+
+function addListItem(btn, placeholder) {
+  const container = btn.closest('.dynamic-list');
+  const itemsDiv = container.querySelector('.list-items');
+  const div = document.createElement('div');
+  div.className = 'list-item';
+  div.innerHTML = `<input type="text" placeholder="${placeholder}" oninput="onListInput(this)"><button class="remove-btn" onclick="removeListItem(this)" title="删除">&times;</button>`;
+  itemsDiv.appendChild(div);
+  div.querySelector('input').focus();
+}
+
+function removeListItem(btn) {
+  const item = btn.closest('.list-item');
+  item.style.opacity = '0';
+  item.style.transform = 'translateX(20px)';
+  item.style.transition = '0.2s ease';
+  setTimeout(() => item.remove(), 200);
+}
+
+function onListInput(el) {
+  // auto-save on input — just update data
+}
+
+// ======== SUMMARY ========
+function renderSummary() {
+  let html = '<div class="summary-section"><h3 style="margin-bottom:1rem;font-size:1.15rem;color:var(--gray-900);">你的极简创业计划书</h3>';
+
+  STEPS.forEach((step, idx) => {
+    html += `<div class="summary-block"><h4>${step.badge}：${step.title.split('—')[0].trim()}</h4>`;
+    step.fields.forEach(f => {
+      const val = data[`${idx}_${f.id}`];
+      if (!val || (Array.isArray(val) && val.length === 0)) return;
+      html += `<p style="font-weight:600;margin-top:0.35rem;">${f.label}</p>`;
+      if (f.type === 'list' && Array.isArray(val)) {
+        html += '<ul>' + val.map(v => `<li>${escHtml(v)}</li>`).join('') + '</ul>';
+      } else if (f.type === 'price') {
+        const amount = data[`${idx}_price_amount`] || '?';
+        const unit = data[`${idx}_price_unit`] || '元/次';
+        html += `<p>${amount} ${escHtml(unit)}</p>`;
+      } else {
+        html += `<p>${escHtml(val)}</p>`;
+      }
+    });
+    html += '</div>';
+  });
+
+  html += '</div>';
+  html += `<div class="summary-actions">
+    <button class="primary-action" onclick="downloadMarkdown()">下载 Markdown</button>
+    <button onclick="copySummary()">复制到剪贴板</button>
+    <button onclick="resetAll()" style="color:var(--danger);border-color:var(--danger-light);">重新开始</button>
+  </div>`;
+  return html;
+}
+
+function generateMarkdown() {
+  let md = '# 极简创业六步法 — 我的创业计划书\n\n';
+  md += '> 基于 Sahil Lavingia《The Minimalist Entrepreneur》方法论\n\n';
+  md += `生成日期：${new Date().toLocaleDateString('zh-CN')}\n\n---\n\n`;
+
+  STEPS.forEach((step, idx) => {
+    md += `## ${step.badge}：${step.title}\n\n`;
+    step.fields.forEach(f => {
+      const val = data[`${idx}_${f.id}`];
+      if (!val || (Array.isArray(val) && val.length === 0)) return;
+      md += `### ${f.label}\n\n`;
+      if (f.type === 'list' && Array.isArray(val)) {
+        val.forEach((v, i) => { md += `${i + 1}. ${v}\n`; });
+      } else if (f.type === 'price') {
+        const amount = data[`${idx}_price_amount`] || '?';
+        const unit = data[`${idx}_price_unit`] || '元/次';
+        md += `${amount} ${unit}`;
+      } else {
+        md += val;
+      }
+      md += '\n\n';
+    });
+    md += `> ${step.quote}\n> ${step.quoteAuthor}\n\n---\n\n`;
+  });
+
+  return md;
+}
+
+function copySummary() {
+  const md = generateMarkdown();
+  navigator.clipboard.writeText(md).then(() => {
+    showToast('已复制到剪贴板');
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = md;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已复制到剪贴板');
+  });
+}
+
+function downloadMarkdown() {
+  const md = generateMarkdown();
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '极简创业计划书.md';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('文件已下载');
+}
+
+function resetAll() {
+  if (!confirm('确定要重新开始吗？所有已填写的内容将被清除。')) return;
+  data = {};
+  completedSteps = new Set();
+  currentStep = 0;
+  localStorage.removeItem('minimalist-entrepreneur');
+  render();
+  scrollToTop();
+  showToast('已重置，重新开始吧！');
+}
+
+// ======== UTILS ========
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ======== INIT ========
+render();
+</script>
+</body>
+</html>
